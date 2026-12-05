@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Viva Questions — VivaAI</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><header class="topbar"><a class="brand" href="/"><span class="brand-icon">✦</span> VivaAI</a><a class="back-link" href="/">New report</a></header>
+<main class="container result-container">
+  <div class="success-label">✓ YOUR VIVA SET IS READY</div>
+  <h1>Get ready for your <span>viva.</span></h1>
+  <p class="lead small-lead">{{ source_name }} · Text extraction: {{ extraction_method }}</p>
+  <div class="result-actions"><a class="primary-btn download-btn" href="{{ url_for('download', name=download_name) }}">Download questions <span>↓</span></a><button class="secondary-btn" onclick="window.print()">Print / Save as PDF</button></div>
+  <section class="output-card"><h2>Project analysis</h2><pre>{{ analysis }}</pre></section>
+  <section class="output-card"><h2>Viva questions and answers</h2><pre class="questions">{{ questions }}</pre></section>
+  <p class="disclaimer">AI-generated study support. Verify technical details and project-specific answers against your original report.</p>
+</main></body></html>

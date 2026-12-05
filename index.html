@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VivaAI — Project Viva Preparation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-icon">✦</span> VivaAI</a>
+  <span class="top-note">AI-powered viva preparation</span>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">YOUR PROJECT. YOUR VIVA. PREPARED.</div>
+    <h1>Turn your project report<br><span>into viva confidence.</span></h1>
+    <p class="lead">Upload your academic project report. VivaAI reads it, understands the key concepts, and prepares questions with clear answers.</p>
+  </section>
+
+  <section class="upload-card">
+    <div class="card-heading"><div><h2>Generate your viva set</h2><p>Start with your project report in PDF format.</p></div><span class="pdf-icon">PDF</span></div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <form action="/generate" method="post" enctype="multipart/form-data" id="uploadForm">
+      <label class="dropzone" for="report">
+        <span class="upload-symbol">↑</span>
+        <strong id="fileLabel">Choose your project report</strong>
+        <span id="fileHint">PDF only · Maximum 20 MB</span>
+        <input type="file" id="report" name="report" accept="application/pdf,.pdf" required>
+      </label>
+      <button class="primary-btn" type="submit" id="submitBtn">Generate viva questions <span>→</span></button>
+    </form>
+    <div class="privacy-note">Your PDF is processed for this request and the temporary upload is deleted afterward. Do not upload confidential or sensitive documents.</div>
+  </section>
+
+  <section class="steps">
+    <h2>Four focused AI stages</h2>
+    <div class="step-grid">
+      <article><span>01</span><h3>Read</h3><p>Extract text from regular or scanned PDFs using PDFPlumber and OCR.</p></article>
+      <article><span>02</span><h3>Analyze</h3><p>Identify objectives, modules, methods, technologies and results.</p></article>
+      <article><span>03</span><h3>Generate</h3><p>Create 25 questions across five viva difficulty areas.</p></article>
+      <article><span>04</span><h3>Review</h3><p>Check relevance, remove repetition and flag unsupported details.</p></article>
+    </div>
+  </section>
+  <footer>VivaAI · Built for academic project preparation</footer>
+</main>
+<script>
+const input = document.getElementById('report');
+input.addEventListener('change', () => {
+  if (input.files.length) {
+    document.getElementById('fileLabel').textContent = input.files[0].name;
+    document.getElementById('fileHint').textContent = (input.files[0].size / 1024 / 1024).toFixed(2) + ' MB selected';
+  }
+});
+document.getElementById('uploadForm').addEventListener('submit', () => {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Working through your report…';
+});
+</script>
+</body></html>
